@@ -1,0 +1,37 @@
+
+1. 상품정보 테이블 
+CREATE TABLE productInfo (
+    productId    VARCHAR(100) PRIMARY KEY, 
+    productName  VARCHAR(50) NOT NULL,
+    productPrice INT NOT NULL
+);
+
+INSERT INTO productInfo (productId, productName, productPrice) VALUES
+('P1', 'Team Logo Cap', 25000),
+('P2', 'Home Jersey 2025', 89000),
+('P3', 'Supporter Scarf Red', 18000),
+('P4', 'Official Logo Ball', 12000),
+('P5', 'Portable Handheld Fan', 15000),
+('P6', 'Cheering Light Stick', 35000);
+
+
+1번 생성후 2번 테이블 생성해야 실행이 가능함.
+
+
+
+2. 상품주문 테이블 
+CREATE TABLE productOrder (
+ orderId int AUTO_INCREMENT primary key,
+user_id VARCHAR(20) NOT NULL,
+productId VARCHAR(100) NOT NULL,  
+productOrderNumber int NOT NULL,
+price int not null,
+orderDate TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+productName varchar(100) not null,
+CONSTRAINT fk_po_user   FOREIGN KEY (user_id)    REFERENCES memberRegister(user_id) ON DELETE CASCADE,
+CONSTRAINT fk_po_prod   FOREIGN KEY (productId)  REFERENCES productInfo(productId)
+);
+ 
+
+// memberRegister -> productInfo(테이블 생성) -> productOrder(테이블 생성) 단계로 테이블 만들어야 함
+

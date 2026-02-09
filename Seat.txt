@@ -1,0 +1,33 @@
+-- 좌석 테이블
+create table seat (
+seat_id bigint auto_increment primary key,
+section varchar(10) not null,                                         -- 구역
+row_num int not null,                                                     -- 행
+seat_num int not null,                                                    -- 좌석 번호
+is_reserved boolean default false );
+
+-- VIP (3줄 × 10좌석 = 30석)
+insert into seat (section, row_num, seat_num, is_reserved)
+select 'VIP', r.x, s.x, false
+from system_range(1, 3) AS r
+cross join system_range(1, 10) AS s;
+
+-- 3루 (10줄 × 3좌석 = 30석)
+insert into seat (section, row_num, seat_num, is_reserved)
+select '3루', r.x, s.x, false
+from system_range(1, 10) AS r
+cross join system_range(1, 3) AS s;
+
+-- 1루 (10줄 × 3좌석 = 30석)
+insert into seat (section, row_num, seat_num, is_reserved)
+select '1루', r.x, s.x, false
+from system_range(1, 10) AS r
+cross join system_range(1, 3) AS s;
+
+-- family (2줄 × 5좌석 = 10석)
+insert into seat (section, row_num, seat_num, is_reserved)
+select 'family', r.x, s.x, false
+from system_range(1, 2) AS r
+cross join system_range(1, 5) AS s;
+
+select * from seat;

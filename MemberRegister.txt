@@ -1,0 +1,24 @@
+CREATE TABLE MemberRegister (
+    user_id   VARCHAR(20)  PRIMARY KEY,        
+    name      VARCHAR(50)  NOT NULL,
+    phone     VARCHAR(20)  NOT NULL,         
+    email     VARCHAR(100) NOT NULL,
+    password  VARCHAR(255) NOT NULL,          
+    CONSTRAINT uq_member_email UNIQUE (email),
+    CONSTRAINT uq_member_phone UNIQUE (phone)
+);
+
+INSERT INTO MemberRegister (user_id, name, phone, email, password)
+VALUES ('u001', '김철수', 10123456789, 'chulsoo@example.com', 'pw1234');
+
+INSERT INTO MemberRegister (user_id, name, phone, email, password)
+VALUES ('u002', '이영희', 10987654321, 'younghee@example.com', 'pw5678');
+
+INSERT INTO MemberRegister (user_id, name, phone, email, password)
+VALUES ('u003', '박민수', 10223334444, 'minsu@example.com', 'pwabcd');
+
+INSERT INTO MemberRegister (user_id, name, phone, email, password)
+VALUES ('u004', '최지우', 10335557777, 'jiwoo@example.com', 'pwqwer');
+
+INSERT INTO MemberRegister (user_id, name, phone, email, password)
+VALUES ('u005', '정다은', 10111222333, 'daeun@example.com', 'pwzxcv');

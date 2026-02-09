@@ -1,0 +1,24 @@
+-- 티켓 가격 테이블
+create table ticket_price (
+ticket_id int auto_increment primary key,
+section varchar(20) not null,                                 -- 좌석 구역
+day_type varchar(20) not null,                              -- 주중, 주말/공휴일
+price int not null );
+
+-- VIP
+insert into ticket_price (section, day_type, price) values ('vip', '주중', 45000);
+insert into ticket_price (section, day_type, price) values ('vip', '주말/공휴일', 55000);
+
+-- 3루
+insert into ticket_price (section, day_type, price) values ('3루', '주중', 15000);
+insert into ticket_price (section, day_type, price) values ('3루', '주말/공휴일', 17000);
+
+-- 1루
+insert into ticket_price (section, day_type, price) values ('1루', '주중', 10000);
+insert into ticket_price (section, day_type, price) values ('1루', '주말/공휴일', 13000);
+
+-- FAMILY
+insert into ticket_price (section, day_type, price) values ('family', '주중', 120000);
+insert into ticket_price (section, day_type, price) values ('family', '주말/공휴일', 160000);
+
+select * from ticket_price;
