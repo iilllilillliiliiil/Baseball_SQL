@@ -8,8 +8,8 @@
 
 # 테이블 설계 (ERD 구성 요소)
 1. 사용자 및 권한 관리
-   * MEMBERS: 회원 정보 및 관리자 여부(ADMIN_YN) 관리
-   * MEMBER_LOG: 로그인 이력 기록
+   * MEMBERS : 회원 정보 및 관리자 여부(ADMIN_YN) 관리
+   * MEMBER_LOG : 로그인 이력 기록
 
 2. 구장 및 좌석 정보 (Seats)
     * SEAT_LIST : 구장 내 모든 좌석의 위치 및 상태 관리
